@@ -1,0 +1,98 @@
+{
+  "_comment": "Default values shipped by earlier kit versions. install.py drops a user-config key whose value matches one of these, because it is an old verbatim copy rather than a customisation.",
+  "v1": {
+    "marker_exempt_globs": [
+      "**/test/**",
+      "**/tests/**",
+      "**/__tests__/**",
+      "**/spec/**",
+      "**/*_test.*",
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/test_*.py",
+      "**/.claude/**",
+      "**/*.md",
+      "**/*.txt"
+    ],
+    "bash_deny_patterns": [
+      "\\brm\\s+(-[a-zA-Z]*\\s+)*-[a-zA-Z]*r[a-zA-Z]*\\s+(-[a-zA-Z]*\\s+)*(/|~|\\$HOME|/\\*)(\\s|$)",
+      "\\bmkfs(\\.[a-z0-9]+)?\\b",
+      "\\bdd\\b[^|;&]*\\bof=/dev/(sd|nvme|disk|hd)",
+      ":\\(\\)\\s*\\{\\s*:\\|:&\\s*\\}\\s*;\\s*:",
+      "\\bchmod\\s+-R\\s+777\\s+/(\\s|$)",
+      "\\bgit\\s+push\\b[^;&|]*\\s(--force|-f)(\\s|$)"
+    ],
+    "bash_ask_patterns": [
+      "\\bgit\\s+reset\\s+--hard\\b",
+      "\\bgit\\s+clean\\s+-[a-zA-Z]*f",
+      "\\bgit\\s+push\\b[^;&|]*\\b(main|master)\\b",
+      "\\bgit\\s+branch\\s+-D\\b",
+      "\\bdrop\\s+(table|database|schema)\\b",
+      "\\btruncate\\s+table\\b",
+      "\\bterraform\\s+(apply|destroy)\\b",
+      "\\bkubectl\\s+delete\\b",
+      "\\b(npm|pnpm|yarn)\\s+publish\\b",
+      "\\bcurl\\b[^|]*\\|\\s*(sudo\\s+)?(ba|z)?sh\\b",
+      "\\bsudo\\b"
+    ]
+  },
+  "v3": {
+    "protected_ask_globs": [
+      "**/.claude/gate.py",
+      "**/.claude/gate.d/**",
+      "**/.claude/harness.json",
+      "**/.claude/hooks/harness_*",
+      "~/.claude/harness/**"
+    ]
+  },
+  "v4": {
+    "bash_ask_patterns": [
+      "\\bgit\\s+reset\\s+--hard\\b",
+      "\\bgit\\s+clean\\s+-[a-zA-Z]*f",
+      "\\bgit\\s+push\\b[^;&|]*(?:\\s|:|\\+)(?:main|master)(?=\\s|$|[;&|])",
+      "\\bgit\\s+branch\\s+-D\\b",
+      "\\bdrop\\s+(table|database|schema)\\b",
+      "\\btruncate\\s+table\\b",
+      "\\bterraform\\s+(apply|destroy)\\b",
+      "\\bkubectl\\s+delete\\b",
+      "\\b(npm|pnpm|yarn)\\s+publish\\b",
+      "\\b(?:curl|wget)\\b[^|;&]*\\|\\s*(?:sudo\\s+)?(?:ba|z|da)?sh\\b",
+      "\\bsudo\\b",
+      "gate-baseline\\.json",
+      "--update-baseline"
+    ]
+  },
+  "v5": {
+    "bash_deny_patterns": [
+      "\\brm\\b(?=[^;&|]*\\s(?:-[a-z]*r[a-z]*|--recursive)\\b)[^;&|]*\\s[\"']?(?:/|/\\*|~/?\\*?|\\$\\{?HOME\\}?/?\\*?)[\"']?(?=\\s|$|[;&|])",
+      "\\s--no-preserve-root\\b",
+      "\\bfind\\s+[\"']?(?:/|~|\\$\\{?HOME\\}?)[\"']?\\s[^;&|]*-delete\\b",
+      "\\bmkfs(\\.[a-z0-9]+)?\\b",
+      "\\bdd\\b[^|;&]*\\bof=/dev/(sd|nvme|disk|hd)",
+      ":\\(\\)\\s*\\{\\s*:\\|:&\\s*\\}\\s*;\\s*:",
+      "\\bchmod\\s+-R\\s+777\\s+/(\\s|$)",
+      "\\bgit\\s+push\\b[^;&|]*\\s(?:--force|-[a-z]*f[a-z]*|\\+\\S+)(?=\\s|$)"
+    ],
+    "bash_ask_patterns": [
+      "\\bgit\\s+reset\\s+--hard\\b",
+      "\\bgit\\s+clean\\s+-[a-zA-Z]*f",
+      "\\bgit\\s+push\\b[^;&|]*(?:\\s|:|\\+)(?:main|master)(?=\\s|$|[;&|])",
+      "\\bgit\\s+branch\\s+-D\\b",
+      "\\bdrop\\s+(table|database|schema)\\b",
+      "\\btruncate\\s+table\\b",
+      "\\bterraform\\s+(apply|destroy)\\b",
+      "\\bkubectl\\s+delete\\b",
+      "\\b(npm|pnpm|yarn)\\s+publish\\b",
+      "\\b(?:curl|wget)\\b[^|;&]*\\|\\s*(?:sudo\\s+)?(?:ba|z|da)?sh\\b",
+      "\\bsudo\\b",
+      "gate-baseline\\.json",
+      "--update-baseline",
+      "(?:>|\\btee\\b|\\bcp\\b|\\bmv\\b|\\brm\\b|\\bsed\\s+-i)[^;&|]*\\.claude/state/"
+    ]
+  },
+  "v6": {
+    "context_nudge_tokens": 150000,
+    "turn_nudge_calls": 15,
+    "turn_nudge_min_ctx": 60000
+  }
+}

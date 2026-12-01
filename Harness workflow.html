@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness workflow 5 · Opus decides, Sonnet builds</title>
+<style>
+  :root {
+    --bg:#0e1311; --panel:#121a16; --line:#2a3a31; --fg:#d7f5dd; --dim:#7fae8c; --green:#6ee787;
+    --amber:#f2b84b; --red:#ff7a6b; --blue:#7cc4ff; --violet:#c9a2ff; --box:#16211b;
+    --opus:#c9a2ff; --sonnet:#7cc4ff; --haiku:#ff9f5a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg:#f6f8f6; --panel:#ffffff; --line:#cfd9d2; --fg:#14231a; --dim:#56705f; --green:#1d8a3b;
+      --amber:#a86a00; --red:#c4372a; --blue:#1f6fb8; --violet:#7a45c9; --box:#eef4ef;
+      --opus:#7a45c9; --sonnet:#1f6fb8; --haiku:#b85a00;
+    }
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg);
+    font-family:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+  main { max-width:1180px; margin:0 auto; padding:28px 16px 44px; }
+  h1 { font-size:19px; margin:0 0 4px; color:var(--green); }
+  .sub { color:var(--dim); font-size:13px; margin:0 0 18px; }
+  svg { width:100%; height:auto; display:block; }
+  svg text { fill:var(--fg); font-family:inherit; }
+  .panel { fill:var(--panel); stroke:var(--line); stroke-width:1.2; }
+  .box { fill:var(--box); stroke:var(--line); stroke-width:1.2; }
+  .nw { stroke:var(--violet); stroke-width:1.8; }
+  .am { stroke:var(--amber); stroke-width:1.6; }
+  .rr { stroke:var(--red); stroke-width:1.6; }
+  .bb { stroke:var(--blue); stroke-width:1.6; }
+  .t { font-size:13px; font-weight:700; }
+  .s { font-size:11px; fill:var(--dim) !important; }
+  .h { font-size:12px; font-weight:700; letter-spacing:.08em; fill:var(--dim) !important; }
+  .g { stroke:var(--green); } .a { stroke:var(--amber); } .r { stroke:var(--red); } .b { stroke:var(--blue); } .v { stroke:var(--violet); }
+  .gf { fill:var(--green) !important; } .af { fill:var(--amber) !important; } .rf { fill:var(--red) !important; }
+  .bf { fill:var(--blue) !important; } .vf { fill:var(--violet) !important; }
+  .edge { fill:none; stroke-width:1.6; }
+  .dash { stroke-dasharray:5 4; }
+  .bar { stroke:none; }
+  .co { fill:var(--opus); } .cs { fill:var(--sonnet); } .ch { fill:var(--haiku); }
+  svg text.ct { font-size:10px; font-weight:700; letter-spacing:.04em; fill:var(--bg) !important; text-anchor:middle; }
+  figcaption { color:var(--dim); font-size:12.5px; line-height:1.9; margin-top:16px; border-top:1px solid var(--line); padding-top:12px; }
+  .k { display:inline-block; margin-right:18px; white-space:nowrap; }
+  .sw { display:inline-block; width:22px; vertical-align:middle; margin-right:6px; border-top:2px solid var(--green); }
+  .sw.a { border-top-color:var(--amber); } .sw.r { border-top-color:var(--red); } .sw.b { border-top-color:var(--blue); }
+  .sw.v { border-top-color:var(--violet); } .sw.d { border-top-style:dashed; border-top-color:var(--dim); }
+  .chip { display:inline-block; padding:0 9px; border-radius:8px; font-size:10.5px; font-weight:700; color:var(--bg); line-height:16px; margin-right:6px; }
+  .chip.o { background:var(--opus); } .chip.s { background:var(--sonnet); } .chip.h { background:var(--haiku); }
+  table { border-collapse:collapse; margin-top:14px; font-size:12.5px; width:100%; }
+  th,td { border:1px solid var(--line); padding:5px 10px; text-align:left; }
+  th { color:var(--dim); background:var(--panel); font-weight:700; }
+  td:first-child { color:var(--green); white-space:nowrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>Harness workflow 5 — Opus decides, Sonnet builds</h1>
+<p class="sub">Claude CLI logged in · parallel agents on · self-learning on · hooks and code decide, not the model · Opus plans and judges, Sonnet implements, Haiku reads and runs</p>
+<figure>
+<svg viewBox="-30 0 1170 2250" role="img" aria-labelledby="title desc">
+  <title id="title">Harness workflow 5 - Opus decides, Sonnet builds</title>
+  <desc id="desc">Session start injects PROGRESS.md and offers the weekly self-learning review. Each prompt can add a context note, model flags and a usage note. The session model routes the work: Sonnet or Haiku sessions work alone, an Opus session plans, decides and delegates to worker, explorer, doc-reader, doc-writer, test-runner and verifier, or edits itself for trivial and critical code. Large tasks become a contract, run by the graph runner in parallel git worktrees with an implementer per unit and a cold Opus judge. Ship produces a receipt and a local commit. Stop hooks, always-on guards and a usage guard run throughout. The self-learning loop proposes memory, rules, hooks and tuned values and feeds back to session start.</desc>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="gf"/></marker>
+    <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="af"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rf"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="bf"/></marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="vf"/></marker>
+  </defs>
+
+  <!-- 1 SESSION START -->
+  <text x="20" y="28" class="h">1 · SESSION START (SessionStart hook)</text>
+  <rect x="20" y="40" width="350" height="84" rx="8" class="box"/>
+  <text x="34" y="62" class="t">inject PROGRESS.md</text>
+  <text x="34" y="80" class="s">Next step</text>
+  <text x="34" y="96" class="s">Context pointers</text>
+  <rect x="390" y="40" width="330" height="84" rx="8" class="box"/>
+  <text x="404" y="62" class="t">"parallel agents on" line</text>
+  <text x="404" y="80" class="s">one line offering `run`</text>
+  <text x="404" y="96" class="s">for 3+ units</text>
+  <rect x="740" y="40" width="380" height="84" rx="8" class="box nw"/>
+  <text x="754" y="62" class="t">self-learning reminder</text>
+  <text x="754" y="80" class="s">when the weekly review is due:</text>
+  <text x="754" y="96" class="s">≥ self_learning_days (default 7) since last run</text>
+  <text x="754" y="112" class="s">→ offer /memory-dream</text>
+  <path d="M570,124 L570,162" class="edge g" marker-end="url(#ag)"/>
+
+  <!-- 2 EACH PROMPT -->
+  <text x="20" y="150" class="h">2 · EACH PROMPT (UserPromptSubmit)</text>
+  <rect x="20" y="166" width="360" height="84" rx="8" class="box nw"/>
+  <text x="34" y="188" class="t">context note</text>
+  <text x="34" y="206" class="s">each time context climbs a 60k band</text>
+  <text x="34" y="222" class="s">context_nudge_tokens · tuned by self-learning</text>
+  <text x="34" y="238" class="s">→ offer a fresh session</text>
+  <rect x="400" y="166" width="340" height="84" rx="8" class="box"/>
+  <text x="414" y="188" class="t">prompt flags</text>
+  <text x="414" y="206" class="s">--opus · --sonnet · --auto</text>
+  <text x="414" y="222" class="s">model = your picker choice</text>
+  <rect x="760" y="166" width="360" height="84" rx="8" class="box"/>
+  <text x="774" y="188" class="t">usage-guard note</text>
+  <text x="774" y="206" class="s">only when WRAP-UP / STOP is reached</text>
+  <text x="774" y="222" class="s">thresholds in section 9</text>
+  <path d="M330,250 L330,294" class="edge g" marker-end="url(#ag)"/>
+  <path d="M800,250 L800,294" class="edge g" marker-end="url(#ag)"/>
+
+  <!-- 3 ROUTE -->
+  <text x="20" y="282" class="h">3 · ROUTE BY SESSION MODEL</text>
+  <rect x="20" y="298" width="440" height="74" rx="8" class="box"/>
+  <text x="34" y="320" class="t">Sonnet / Haiku session</text>
+  <rect x="216" y="308" width="54" height="16" rx="8" class="cs"/><text x="243" y="320" class="ct">Sonnet</text>
+  <rect x="276" y="308" width="46" height="16" rx="8" class="ch"/><text x="299" y="320" class="ct">Haiku</text>
+  <text x="34" y="338" class="s">solo_models: works alone</text>
+  <text x="34" y="354" class="s">no subagents · no new contract</text>
+  <rect x="480" y="298" width="640" height="74" rx="8" class="box"/>
+  <text x="494" y="320" class="t">Opus session</text>
+  <rect x="598" y="308" width="40" height="16" rx="8" class="co"/><text x="618" y="320" class="ct">Opus</text>
+  <text x="494" y="338" class="s">plans, decides, writes briefs, checks reports</text>
+  <text x="494" y="354" class="s">delegation → section 4</text>
+  <path d="M800,372 L800,404" class="edge g" marker-end="url(#ag)"/>
+
+  <!-- 4 OPUS MAIN SESSION -->
+  <rect x="20" y="404" width="1100" height="418" rx="10" class="panel"/>
+  <text x="36" y="430" class="h">4 · OPUS MAIN SESSION · decides, delegates, checks</text>
+  <rect x="470" y="418" width="40" height="16" rx="8" class="co"/><text x="490" y="430" class="ct">Opus</text>
+  <path d="M44,442 L44,781" class="edge g"/>
+  <path d="M44,492 L60,492" class="edge g" marker-end="url(#ag)"/>
+  <path d="M44,581 L60,581" class="edge g" marker-end="url(#ag)"/>
+  <path d="M44,686 L60,686" class="edge g" marker-end="url(#ag)"/>
+  <path d="M44,781 L60,781" class="edge g" marker-end="url(#ag)"/>
+
+  <rect x="60" y="450" width="720" height="84" rx="8" class="box"/>
+  <text x="74" y="472" class="t">trivial edit or CRITICAL code → Opus edits itself</text>
+  <rect x="468" y="460" width="40" height="16" rx="8" class="co"/><text x="488" y="472" class="ct">Opus</text>
+  <text x="74" y="490" class="s">trivial: a few lines</text>
+  <text x="74" y="506" class="s">CRITICAL: security · auth · crypto · payments · personal data</text>
+  <text x="74" y="522" class="s">concurrency / state machines · schemas &amp; migrations · plan's riskiest assumption</text>
+
+  <rect x="60" y="546" width="720" height="70" rx="8" class="box"/>
+  <text x="74" y="568" class="t">any other implementation, even one step → worker</text>
+  <rect x="462" y="556" width="54" height="16" rx="8" class="cs"/><text x="489" y="568" class="ct">Sonnet</text>
+  <rect x="522" y="556" width="46" height="16" rx="8" class="ch"/><text x="545" y="568" class="ct">Haiku</text>
+  <text x="74" y="586" class="s">Sonnet · Haiku for read-only summaries · never Opus · not during a contract</text>
+  <text x="74" y="602" class="s">reports DONE / BLOCKED / NEEDS-DECISION in ≤ 150 words</text>
+
+  <rect x="60" y="628" width="136" height="116" rx="8" class="box"/>
+  <text x="72" y="648" class="t">explorer</text>
+  <rect x="72" y="656" width="46" height="16" rx="8" class="ch"/><text x="95" y="668" class="ct">Haiku</text>
+  <text x="72" y="690" class="s">broad search</text>
+  <text x="72" y="706" class="s">across many</text>
+  <text x="72" y="722" class="s">files</text>
+  <rect x="206" y="628" width="136" height="116" rx="8" class="box"/>
+  <text x="218" y="648" class="t">doc-reader</text>
+  <rect x="218" y="656" width="46" height="16" rx="8" class="ch"/><text x="241" y="668" class="ct">Haiku</text>
+  <text x="218" y="690" class="s">read documents</text>
+  <text x="218" y="706" class="s">with a precise</text>
+  <text x="218" y="722" class="s">question</text>
+  <rect x="352" y="628" width="136" height="116" rx="8" class="box"/>
+  <text x="364" y="648" class="t">doc-writer</text>
+  <rect x="364" y="656" width="46" height="16" rx="8" class="ch"/><text x="387" y="668" class="ct">Haiku</text>
+  <text x="364" y="690" class="s">write documents</text>
+  <text x="364" y="706" class="s">judge DOC-TRIAGE</text>
+  <text x="364" y="722" class="s">may assign</text>
+  <text x="364" y="738" class="s">Sonnet or Opus</text>
+  <rect x="498" y="628" width="136" height="116" rx="8" class="box"/>
+  <text x="510" y="648" class="t">test-runner</text>
+  <rect x="510" y="656" width="46" height="16" rx="8" class="ch"/><text x="533" y="668" class="ct">Haiku</text>
+  <text x="510" y="690" class="s">pass/fail tests</text>
+  <text x="510" y="706" class="s">copies output,</text>
+  <text x="510" y="722" class="s">no diagnosis</text>
+  <rect x="644" y="628" width="136" height="116" rx="8" class="box"/>
+  <text x="656" y="648" class="t">verifier</text>
+  <rect x="656" y="656" width="54" height="16" rx="8" class="cs"/><text x="683" y="668" class="ct">Sonnet</text>
+  <text x="656" y="690" class="s">judge behaviour</text>
+  <text x="656" y="706" class="s">drive the app</text>
+
+  <rect x="60" y="756" width="720" height="50" rx="8" class="box"/>
+  <text x="74" y="778" class="t">large task → contract</text>
+  <text x="74" y="796" class="s">3+ milestones · over 30 minutes · risky → section 5</text>
+
+  <rect x="800" y="450" width="304" height="290" rx="8" class="box am"/>
+  <text x="814" y="472" class="t af">token guard notes</text>
+  <text x="814" y="488" class="s">on the Opus main session</text>
+  <text x="814" y="518" class="t">EDIT note</text>
+  <text x="814" y="536" class="s">at the 3rd project edit in a turn</text>
+  <text x="814" y="552" class="s">opus_edit_nudge=3 · .claude/ and</text>
+  <text x="814" y="568" class="s">PROGRESS.md do not count</text>
+  <text x="814" y="598" class="t">TURN note</text>
+  <text x="814" y="616" class="s">turn has re-read ≥ 250k tokens</text>
+  <text x="814" y="632" class="s">turn_nudge_tokens</text>
+  <text x="814" y="662" class="t">PLAN note</text>
+  <text x="814" y="680" class="s">after ExitPlanMode: every</text>
+  <text x="814" y="696" class="s">implementation step to worker</text>
+
+  <path d="M420,822 L420,846" class="edge g" marker-end="url(#ag)"/>
+
+  <!-- 5 CONTRACT -->
+  <rect x="20" y="846" width="1100" height="150" rx="10" class="panel"/>
+  <text x="36" y="872" class="h">5 · CONTRACT WORKFLOW · large tasks</text>
+  <rect x="36" y="886" width="170" height="90" rx="8" class="box"/>
+  <text x="50" y="908" class="t">plan mode</text>
+  <text x="50" y="926" class="s">→ .claude/state/</text>
+  <text x="50" y="942" class="s">contract.md</text>
+  <path d="M206,931 L226,931" class="edge g" marker-end="url(#ag)"/>
+  <rect x="226" y="886" width="250" height="90" rx="8" class="box"/>
+  <text x="240" y="908" class="t">unit models</text>
+  <text x="240" y="926" class="s">code U&lt;n&gt; default</text>
+  <rect x="370" y="914" width="54" height="16" rx="8" class="cs"/><text x="397" y="926" class="ct">Sonnet</text>
+  <text x="240" y="942" class="s">doc D&lt;n&gt; default</text>
+  <rect x="370" y="930" width="46" height="16" rx="8" class="ch"/><text x="393" y="942" class="ct">Haiku</text>
+  <text x="240" y="958" class="s">critical list only</text>
+  <rect x="370" y="946" width="40" height="16" rx="8" class="co"/><text x="390" y="958" class="ct">Opus</text>
+  <path d="M476,931 L496,931" class="edge g" marker-end="url(#ag)"/>
+  <rect x="496" y="886" width="230" height="90" rx="8" class="box"/>
+  <text x="510" y="908" class="t">after: dependency graph</text>
+  <text x="510" y="926" class="s">validated on save:</text>
+  <text x="510" y="942" class="s">cycles · unknown refs</text>
+  <text x="510" y="958" class="s">overlapping paths</text>
+  <path d="M726,931 L746,931" class="edge g" marker-end="url(#ag)"/>
+  <rect x="746" y="886" width="358" height="90" rx="8" class="box"/>
+  <text x="760" y="908" class="t">while a contract is active</text>
+  <text x="760" y="926" class="s">main session edits no project files</text>
+  <text x="760" y="942" class="s">each subagent: only its unit's paths</text>
+  <text x="760" y="958" class="s">wrong-model dispatch rejected</text>
+  <path d="M420,996 L420,1024" class="edge g" marker-end="url(#ag)"/>
+
+  <!-- 6 GRAPH RUNNER -->
+  <rect x="20" y="1024" width="1100" height="382" rx="10" class="panel"/>
+  <text x="36" y="1050" class="h">6 · GRAPH RUNNER · parallel agents ON · harness_graph.py</text>
+  <rect x="36" y="1066" width="150" height="96" rx="8" class="box"/>
+  <text x="50" y="1088" class="t">plan</text>
+  <text x="50" y="1106" class="s">harness_graph.py</text>
+  <text x="50" y="1122" class="s">plan</text>
+  <path d="M186,1114 L206,1114" class="edge g" marker-end="url(#ag)"/>
+  <rect x="206" y="1066" width="140" height="96" rx="8" class="box"/>
+  <text x="220" y="1088" class="t">run</text>
+  <text x="220" y="1106" class="s">harness_graph.py</text>
+  <text x="220" y="1122" class="s">run [--commit]</text>
+  <path d="M346,1114 L366,1114" class="edge g" marker-end="url(#ag)"/>
+  <rect x="366" y="1066" width="230" height="96" rx="8" class="box"/>
+  <text x="380" y="1088" class="t">node session per unit</text>
+  <text x="380" y="1106" class="s">node model</text>
+  <rect x="465" y="1094" width="54" height="16" rx="8" class="cs"/><text x="492" y="1106" class="ct">Sonnet</text>
+  <text x="380" y="1122" class="s">independent units in</text>
+  <text x="380" y="1138" class="s">parallel git worktrees,</text>
+  <text x="380" y="1154" class="s">max 2</text>
+  <path d="M596,1114 L616,1114" class="edge g" marker-end="url(#ag)"/>
+  <rect x="616" y="1066" width="250" height="96" rx="8" class="box"/>
+  <text x="630" y="1088" class="t">implementer</text>
+  <text x="630" y="1106" class="s">runs on the unit's model:</text>
+  <rect x="630" y="1112" width="40" height="16" rx="8" class="co"/><text x="650" y="1124" class="ct">Opus</text>
+  <rect x="676" y="1112" width="54" height="16" rx="8" class="cs"/><text x="703" y="1124" class="ct">Sonnet</text>
+  <rect x="736" y="1112" width="46" height="16" rx="8" class="ch"/><text x="759" y="1124" class="ct">Haiku</text>
+  <text x="630" y="1142" class="s">project gate must pass</text>
+  <text x="630" y="1156" class="s">before it returns</text>
+  <path d="M866,1114 L886,1114" class="edge g" marker-end="url(#ag)"/>
+  <rect x="886" y="1066" width="218" height="96" rx="8" class="box"/>
+  <text x="900" y="1088" class="t">judge</text>
+  <rect x="950" y="1076" width="40" height="16" rx="8" class="co"/><text x="970" y="1088" class="ct">Opus</text>
+  <text x="900" y="1106" class="s">cold context</text>
+  <text x="900" y="1122" class="s">verdict:</text>
+  <text x="900" y="1138" class="s">PASS · FAIL · REPLAN</text>
+
+  <path d="M1060,1162 L1060,1220" class="edge g" marker-end="url(#ag)"/>
+  <text x="1068" y="1196" class="s">PASS</text>
+  <path d="M900,1162 L900,1182 L640,1182 L640,1220" class="edge a" marker-end="url(#aa)"/>
+  <text x="700" y="1176" class="s">FAIL</text>
+  <path d="M780,1220 L780,1202 L940,1202 L940,1162" class="edge a" marker-end="url(#aa)"/>
+  <text x="948" y="1196" class="s">judge again</text>
+  <path d="M300,1162 L300,1220" class="edge b" marker-end="url(#ab)"/>
+  <text x="308" y="1196" class="s">usage limit</text>
+
+  <rect x="36" y="1220" width="330" height="80" rx="8" class="box bb"/>
+  <text x="50" y="1242" class="t">usage limit → pause</text>
+  <text x="50" y="1260" class="s">exit 75 + PROGRESS.md record</text>
+  <text x="50" y="1276" class="s">resume later</text>
+  <rect x="576" y="1220" width="260" height="80" rx="8" class="box am"/>
+  <text x="590" y="1242" class="t">fix round (round 2)</text>
+  <rect x="755" y="1230" width="40" height="16" rx="8" class="co"/><text x="775" y="1242" class="ct">Opus</text>
+  <text x="590" y="1260" class="s">FAIL → fix on Opus,</text>
+  <text x="590" y="1276" class="s">then judge again</text>
+  <rect x="856" y="1220" width="248" height="80" rx="8" class="box"/>
+  <text x="870" y="1242" class="t gf">PASS</text>
+  <text x="870" y="1260" class="s">→ section 7 · /ship</text>
+  <text x="870" y="1276" class="s">optional --commit</text>
+
+  <path d="M706,1300 L706,1320" class="edge r" marker-end="url(#ar)"/>
+  <text x="714" y="1314" class="s">2nd FAIL</text>
+  <path d="M1104,1114 L1112,1114 L1112,1355 L1104,1355" class="edge r" marker-end="url(#ar)"/>
+  <text x="1106" y="1314" class="s" text-anchor="end">REPLAN</text>
+  <rect x="36" y="1320" width="1068" height="70" rx="8" class="box rr"/>
+  <text x="50" y="1342" class="t rf">stops for you · exit 3</text>
+  <text x="50" y="1360" class="s">halt · REPLAN · second judge FAIL · a node failing twice</text>
+  <text x="50" y="1376" class="s">escalation: a unit that caused a halt runs on Opus next</text>
+  <path d="M420,1406 L420,1454" class="edge g" marker-end="url(#ag)"/>
+
+  <!-- 7 SHIP -->
+  <text x="20" y="1444" class="h">7 · /SHIP</text>
+  <rect x="20" y="1458" width="245" height="66" rx="8" class="box"/>
+  <text x="34" y="1480" class="t">gate</text>
+  <text x="34" y="1498" class="s">project gate must pass</text>
+  <path d="M265,1491 L305,1491" class="edge g" marker-end="url(#ag)"/>
+  <rect x="305" y="1458" width="245" height="66" rx="8" class="box"/>
+  <text x="319" y="1480" class="t">judge</text>
+  <rect x="368" y="1468" width="40" height="16" rx="8" class="co"/><text x="388" y="1480" class="ct">Opus</text>
+  <text x="319" y="1498" class="s">cold verdict</text>
+  <path d="M550,1491 L590,1491" class="edge g" marker-end="url(#ag)"/>
+  <rect x="590" y="1458" width="245" height="66" rx="8" class="box"/>
+  <text x="604" y="1480" class="t">receipt</text>
+  <text x="604" y="1498" class="s">models + tokens per unit</text>
+  <path d="M835,1491 L875,1491" class="edge g" marker-end="url(#ag)"/>
+  <rect x="875" y="1458" width="245" height="66" rx="8" class="box"/>
+  <text x="889" y="1480" class="t">local commit</text>
+  <text x="889" y="1498" class="s">no push</text>
+  <path d="M420,1524 L420,1568" class="edge g" marker-end="url(#ag)"/>
+
+  <!-- 8 STOP HOOKS -->
+  <text x="20" y="1560" class="h">8 · STOP HOOKS (end of every turn)</text>
+  <rect x="20" y="1572" width="340" height="84" rx="8" class="box"/>
+  <text x="34" y="1594" class="t">PROGRESS.md update</text>
+  <text x="34" y="1612" class="s">requested on large tasks</text>
+  <path d="M360,1614 L380,1614" class="edge g" marker-end="url(#ag)"/>
+  <rect x="380" y="1572" width="460" height="84" rx="8" class="box"/>
+  <text x="394" y="1594" class="t">review check → reviewer</text>
+  <rect x="580" y="1582" width="54" height="16" rx="8" class="cs"/><text x="607" y="1594" class="ct">Sonnet</text>
+  <text x="394" y="1612" class="s">fresh context, on large diffs:</text>
+  <text x="394" y="1628" class="s">≥ 100 lines, or ≥ 3 files with ≥ 30 lines</text>
+  <path d="M840,1614 L860,1614" class="edge g" marker-end="url(#ag)"/>
+  <rect x="860" y="1572" width="260" height="84" rx="8" class="box"/>
+  <text x="874" y="1594" class="t">Stop gate</text>
+  <text x="874" y="1612" class="s">3 tries</text>
+
+  <!-- 9 ALWAYS-ON GUARDS -->
+  <rect x="20" y="1682" width="1100" height="174" rx="10" class="panel"/>
+  <text x="36" y="1708" class="h">9 · ALWAYS-ON GUARDS · usage guard stops at a safe point, never at the limit</text>
+  <rect x="36" y="1722" width="300" height="108" rx="8" class="box"/>
+  <text x="50" y="1744" class="t">side strip</text>
+  <text x="50" y="1762" class="s">bash guard: deny / ask</text>
+  <text x="50" y="1778" class="s">protected files · trust</text>
+  <text x="50" y="1794" class="s">.env never read</text>
+  <text x="50" y="1810" class="s">usage guard → thresholds</text>
+  <text x="360" y="1742" class="s">5-hour window</text>
+  <rect x="360" y="1750" width="289" height="14" class="bar gf"/>
+  <rect x="649" y="1750" width="34" height="14" class="bar af"/>
+  <rect x="683" y="1750" width="17" height="14" class="bar rf"/>
+  <text x="641" y="1780" class="s">85</text><text x="675" y="1780" class="s">95</text>
+  <text x="360" y="1802" class="s">weekly window</text>
+  <rect x="360" y="1810" width="306" height="14" class="bar gf"/>
+  <rect x="666" y="1810" width="24" height="14" class="bar af"/>
+  <rect x="690" y="1810" width="10" height="14" class="bar rf"/>
+  <text x="658" y="1840" class="s">90</text><text x="684" y="1840" class="s">97</text>
+  <text x="740" y="1742" class="t af">WRAP-UP</text>
+  <text x="740" y="1760" class="s">at 85% 5-hour · 90% weekly</text>
+  <text x="740" y="1776" class="s">no new writers or workers</text>
+  <text x="740" y="1806" class="t rf">STOP</text>
+  <text x="740" y="1824" class="s">at 95% 5-hour · 97% weekly</text>
+  <text x="740" y="1840" class="s">no subagents</text>
+
+  <!-- 10 SELF-LEARNING LOOP -->
+  <rect x="20" y="1882" width="1100" height="350" rx="10" class="panel nw"/>
+  <text x="36" y="1908" class="h">10 · SELF-LEARNING LOOP · ON · weekly, feeds back into sessions 1 · 2 · 4</text>
+  <rect x="36" y="1924" width="180" height="96" rx="8" class="box"/>
+  <text x="50" y="1946" class="t">/memory-dream</text>
+  <text x="50" y="1964" class="s">weekly review,</text>
+  <text x="50" y="1980" class="s">offered at</text>
+  <text x="50" y="1996" class="s">session start</text>
+  <path d="M216,1972 L236,1972" class="edge v" marker-end="url(#av)"/>
+  <rect x="236" y="1924" width="190" height="96" rx="8" class="box"/>
+  <text x="250" y="1946" class="t">memory_tool.py</text>
+  <text x="250" y="1964" class="s">sessions</text>
+  <text x="250" y="1980" class="s">extract</text>
+  <path d="M426,1972 L446,1972" class="edge v" marker-end="url(#av)"/>
+  <rect x="446" y="1924" width="330" height="96" rx="8" class="box"/>
+  <text x="460" y="1946" class="t">transcript-analyst</text>
+  <text x="460" y="1964" class="s">parallel batches look for:</text>
+  <text x="460" y="1980" class="s">repeated mistakes · user corrections</text>
+  <text x="460" y="1996" class="s">tool failures · stale memory</text>
+  <text x="780" y="1978" class="t vf" text-anchor="middle">+</text>
+  <rect x="796" y="1924" width="308" height="96" rx="8" class="box"/>
+  <text x="810" y="1946" class="t">usage profile</text>
+  <text x="810" y="1964" class="s">memory_tool.py usage</text>
+  <text x="810" y="1980" class="s">context at session end</text>
+  <text x="810" y="1996" class="s">re-read tokens per model</text>
+  <text x="810" y="2012" class="s">notes fired · dispatches</text>
+  <path d="M611,2020 L611,2048" class="edge v" marker-end="url(#av)"/>
+  <path d="M950,2020 L950,2048" class="edge v" marker-end="url(#av)"/>
+
+  <rect x="446" y="2048" width="658" height="96" rx="8" class="box"/>
+  <text x="460" y="2070" class="t">proposals</text>
+  <text x="460" y="2088" class="s">memory · CLAUDE.md / rules · failure-to-guardrail hooks</text>
+  <text x="460" y="2104" class="s">harness.json values: context_nudge_tokens ·</text>
+  <text x="460" y="2120" class="s">turn_nudge_tokens · opus_edit_nudge</text>
+  <path d="M446,2096 L426,2096" class="edge v" marker-end="url(#av)"/>
+  <rect x="236" y="2048" width="190" height="96" rx="8" class="box"/>
+  <text x="250" y="2070" class="t">you approve</text>
+  <text x="250" y="2088" class="s">each proposal</text>
+  <path d="M236,2096 L216,2096" class="edge v" marker-end="url(#av)"/>
+  <rect x="36" y="2048" width="180" height="96" rx="8" class="box"/>
+  <text x="50" y="2070" class="t">applied</text>
+  <text x="50" y="2088" class="s">last_run recorded</text>
+  <text x="50" y="2104" class="s">new values used</text>
+  <text x="50" y="2120" class="s">from the next session</text>
+  <path d="M36,2096 L-8,2096 L-8,82 L20,82" class="edge v dash" marker-end="url(#av)"/>
+  <text transform="translate(-14,1100) rotate(-90)" text-anchor="middle" class="s">loop: feeds back into 1 · 2 · 4</text>
+
+  <rect x="36" y="2160" width="1068" height="56" rx="8" class="box am"/>
+  <text x="50" y="2182" class="t af">switch</text>
+  <text x="50" y="2200" class="s">say "self-learning off" (memory_tool.py learning off) → the reminder stops · manual /memory-dream still works</text>
+</svg>
+<figcaption>
+  <span class="k"><span class="sw"></span>normal flow</span>
+  <span class="k"><span class="sw a"></span>fix / token notes</span>
+  <span class="k"><span class="sw r"></span>stop for you</span>
+  <span class="k"><span class="sw b"></span>usage limit</span>
+  <span class="k"><span class="sw v"></span>self-learning loop</span>
+  <br>
+  <span class="k"><span class="chip o">Opus</span>plans · decides · judges · critical code</span>
+  <span class="k"><span class="chip s">Sonnet</span>implements · verifies · reviews</span>
+  <span class="k"><span class="chip h">Haiku</span>reads · searches · runs tests · docs</span>
+  <table>
+    <thead><tr><th>key</th><th>default</th></tr></thead>
+    <tbody>
+      <tr><td>context_nudge_tokens</td><td>60000</td></tr>
+      <tr><td>turn_nudge_tokens</td><td>250000</td></tr>
+      <tr><td>opus_edit_nudge</td><td>3</td></tr>
+      <tr><td>self_learning</td><td>on</td></tr>
+      <tr><td>self_learning_days</td><td>7</td></tr>
+      <tr><td>parallel_agents</td><td>on</td></tr>
+      <tr><td>graph_max_parallel</td><td>2</td></tr>
+      <tr><td>graph_node_model</td><td>sonnet</td></tr>
+    </tbody>
+  </table>
+</figcaption>
+</figure>
+</main>
+</body>
+</html>

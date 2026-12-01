@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+PROGRESS.md
+.claude/state/
+.env
+.env.*
+!.env.example
